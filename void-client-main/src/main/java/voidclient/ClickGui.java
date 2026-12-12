@@ -69,7 +69,7 @@ public class ClickGui extends Screen {
         String n = m.name;
         if (n.equals("FriendProtection")) {
             rows.add(Row.text("ONLINE PLAYERS · click to protect"));
-            List<PlayerEntity> players = client.world == null ? List.<PlayerEntity>of()
+            List<? extends PlayerEntity> players = client.world == null ? List.<PlayerEntity>of()
                 : client.world.getPlayers().stream().filter(p -> p != client.player).toList();
             for (PlayerEntity p : players) rows.add(Row.toggle(p.getName().getString(), () -> Modules.isFriend(p), () -> Modules.toggleFriend(p)));
             if (players.isEmpty()) rows.add(Row.text("No other players are online"));
